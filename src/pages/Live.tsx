@@ -24,34 +24,23 @@ function Logo(props: { src: string; alt: string }) {
   return <img src={props.src} alt={props.alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />;
 }
 
-/** Category thumbnail built from its channels' logos: one big logo, or a 2×2 mosaic when there are enough. */
+/** Category thumbnail: the logo of its first channel that has one, over a colour tinted by the category name. */
 function CategoryThumb(props: { cat: LiveCat }) {
-  // Affiliates of one network share a logo: keep distinct images so the mosaic doesn't repeat itself.
-  const seen = new Set<string>();
-  const logos = props.cat.channels
-    .filter((c) => {
-      if (!c.icon || seen.has(c.icon)) return false;
-      seen.add(c.icon);
-      return true;
-    })
-    .slice(0, 4);
+  const logo = props.cat.channels.find((c) => c.icon);
   const hue = hueOf(props.cat.name);
   const style = { background: `linear-gradient(135deg, hsl(${hue} 55% 30%), hsl(${(hue + 40) % 360} 60% 14%))` };
-  if (logos.length === 0) {
+  if (!logo) {
     return (
       <div className="live-thumb initials" style={style}>
         <span>{props.cat.name.slice(0, 2).toUpperCase()}</span>
       </div>
     );
   }
-  const mosaic = logos.length >= 4;
   return (
-    <div className={`live-thumb ${mosaic ? "mosaic" : "single"}`} style={style}>
-      {(mosaic ? logos : logos.slice(0, 1)).map((c) => (
-        <div key={c.id} className="live-thumb-cell">
-          <Logo src={c.icon} alt={c.name} />
-        </div>
-      ))}
+    <div className="live-thumb single" style={style}>
+      <div className="live-thumb-cell">
+        <Logo src={logo.icon} alt={logo.name} />
+      </div>
     </div>
   );
 }
