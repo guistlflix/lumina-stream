@@ -38,7 +38,7 @@ export function groupBy<T>(list: T[], key: (item: T) => string): Map<string, T[]
 /** Strips panel prefixes like "FILMES | ", "VOD - ", "SÉRIES: " and normalises ALL CAPS names. */
 export function cleanCategory(name: string): string {
   const stripped = name
-    .replace(/^\s*(?:(?:vod|filmes?|movies?|s[ée]ries?|series|tv)\s*[|:\-–»•]+\s*)+/i, "")
+    .replace(/^\s*(?:(?:vod|filmes?|movies?|s[ée]ries?|series|tv|canais|canal|channels?)\s*[|:\-–»•]+\s*)+/i, "")
     .trim();
   const base = stripped || name.trim();
   const isUpper = base === base.toUpperCase() && /[A-ZÀ-Ú]/.test(base);
@@ -54,5 +54,5 @@ export function cleanCategory(name: string): string {
     .join("");
 }
 
-const KEEP_UPPER = new Set(["HD", "FHD", "UHD", "SD", "TV", "DC", "HBO", "UFC", "NBA", "NFL", "USA", "EUA", "BR", "PT", "LGBT", "LGBTQIA", "DVD", "MMA", "XXX"]);
+const KEEP_UPPER = new Set(["HD", "FHD", "UHD", "SD", "TV", "DC", "HBO", "UFC", "NBA", "NFL", "USA", "EUA", "BR", "PT", "LGBT", "LGBTQIA", "DVD", "MMA", "XXX", "SBT", "ESPN", "CNN", "GNT", "MTV", "AXN", "TNT", "TLC", "BBB"]);
 const LOWER_WORDS = new Set(["de", "da", "do", "das", "dos", "e", "em", "na", "no", "a", "o", "para", "com"]);

@@ -47,6 +47,8 @@ describe("format helpers", () => {
   it("cleans category prefixes and caps", () => {
     expect(cleanCategory("FILMES | AÇÃO E AVENTURA")).toBe("Ação e Aventura");
     expect(cleanCategory("VOD - Comédia")).toBe("Comédia");
+    expect(cleanCategory("CANAIS | SBT")).toBe("SBT");
+    expect(cleanCategory("Canais | Globo")).toBe("Globo");
     expect(cleanCategory("Séries: Netflix")).toBe("Netflix");
     expect(cleanCategory("4K")).toBe("4K");
   });
