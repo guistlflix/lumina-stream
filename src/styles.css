@@ -912,18 +912,6 @@ button:disabled {
   padding: 18%;
 }
 
-.live-thumb.mosaic {
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 2px;
-  background-clip: padding-box;
-}
-
-.live-thumb.mosaic .live-thumb-cell {
-  padding: 14%;
-  background: rgb(0 0 0 / 18%);
-}
-
 .live-thumb-cell {
   display: grid;
   place-items: center;
