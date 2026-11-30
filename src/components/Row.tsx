@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { IconChevronLeft, IconChevronRight } from "./icons.tsx";
 
 /** Horizontal shelf with paged arrow scrolling; renders children only once near the viewport. */
-export function Row(props: { title: string; moreHref?: string; moreLabel?: string; variant?: "poster" | "wide" | "rank"; children: ReactNode }) {
+export function Row(props: { title: string; moreHref?: string; moreLabel?: string; variant?: "poster" | "wide" | "rank" | "tile"; children: ReactNode }) {
   const track = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
